@@ -1,0 +1,66 @@
+[project]
+name = "predicting-employee-attrition"
+version = "0.1.0"
+description = "Kaggle Playground Series S6E12: predicting employee attrition (ROC AUC)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+
+# Core data science + tabular ML stack (everything this project needs)
+dependencies = [
+    # data
+    "numpy",
+    "pandas",
+    "polars",
+    "pyarrow",
+    "scipy",
+    # classical ML + gradient boosting
+    "scikit-learn",
+    "lightgbm",
+    "xgboost",
+    "catboost",
+    "optuna",
+    "shap",
+    "statsmodels",
+    "imbalanced-learn",
+    "category-encoders",
+    # visualisation
+    "matplotlib",
+    "seaborn",
+    "plotly",
+    # notebooks
+    "jupyterlab",
+    "ipykernel",
+    "ipywidgets",
+    "nbconvert",
+    # utilities
+    "tqdm",
+    "joblib",
+    "kaggle",
+    "python-dotenv",
+]
+
+[dependency-groups]
+# Deep learning stack (PyTorch uses the Apple GPU through MPS)
+dl = [
+    "torch",
+    "torchvision",
+    "torchaudio",
+    "lightning",
+    "torchmetrics",
+    "transformers",
+    "datasets",
+    "accelerate",
+    "timm",
+    "sentence-transformers",
+    "tensorboard",
+]
+# Code quality tools
+dev = [
+    "ruff",
+    "pytest",
+    "nbstripout",
+]
+
+[tool.uv]
+package = false
+default-groups = ["dl", "dev"]
